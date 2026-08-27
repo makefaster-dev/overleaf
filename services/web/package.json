@@ -25,7 +25,7 @@
     "start": "node app.mjs",
     "nodemon": "node --watch app.mjs --watch-locales",
     "webpack": "webpack serve --config webpack.config.dev.js",
-    "webpack:production": "webpack --config webpack.config.prod.js",
+    "webpack:production": "webpack --config webpack.config.prod.js && node scripts/precompress-assets.mjs",
     "pyodide:fetch": "node scripts/fetch-pyodide-packages.mjs",
     "webpack:profile": "webpack --config webpack.config.prod.js --profile --json > stats.json",
     "lint": "eslint --cache --cache-location ../../.cache/eslint/ --max-warnings 0 --format unix .",

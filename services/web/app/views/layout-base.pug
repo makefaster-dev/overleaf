@@ -19,8 +19,24 @@ html(
 	head
 		include ./_metadata.pug
 
-		//- Stylesheet
-		link(rel='stylesheet' href=buildCssPath() id='main-stylesheet')
+		//- Fonts every page paints: fetch them alongside the stylesheet
+		//- instead of waiting for CSS to be downloaded and parsed.
+		each fontPath in criticalFontPaths()
+			link(
+				rel='preload'
+				href=fontPath
+				as='font'
+				type='font/woff2'
+				crossorigin='anonymous'
+			)
+
+		//- Stylesheet: public/marketing pages get a slim sheet without the
+		//- editor and app-only styles.
+		link(
+			rel='stylesheet'
+			href=entrypoint === 'marketing' ? buildStylesheetPath('marketing-style.css') : buildCssPath()
+			id='main-stylesheet'
+		)
 		block css
 			each file in entrypointStyles(entrypoint)
 				link(rel='stylesheet' href=file)

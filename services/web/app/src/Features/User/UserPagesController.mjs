@@ -271,6 +271,10 @@ const UserPagesController = {
     const metadata = { robotsNoindexNofollow: false }
     if (Object.keys(req.query).length !== 0) {
       metadata.robotsNoindexNofollow = true
+    } else if (!SessionManager.isUserLoggedIn(req.session)) {
+      // Give the plain logged-out login page a short private freshness
+      // window, so an immediate repeat visit skips the render round trip.
+      res.setHeader('Cache-Control', 'private, max-age=60')
     }
     res.render('user/login', {
       title: Settings.nav?.login_support_title || 'login',

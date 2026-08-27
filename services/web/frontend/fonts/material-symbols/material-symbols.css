@@ -7,8 +7,10 @@
   /*
     Generated from MaterialSymbolsRounded[FILL,GRAD,opsz,wght].woff2 with specific values:
    'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20
+    then subset to the icons the app uses by subset-filled.py (run it after
+    adding new icons; the full slice is kept as the subsetting source).
   */
-  src: url('MaterialSymbolsRoundedSlice.woff2') format('woff2');
+  src: url('MaterialSymbolsRoundedUsedSlice.woff2') format('woff2');
 }
 
 @font-face {

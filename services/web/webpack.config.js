@@ -21,6 +21,7 @@ const entryPoints = {
   'ide-detached': './frontend/js/ide-detached.ts',
   marketing: './frontend/js/marketing.ts',
   'main-style': './frontend/stylesheets/main-style.scss',
+  'marketing-style': './frontend/stylesheets/marketing-style.scss',
   tracking: './frontend/js/infrastructure/tracking.ts',
   'linkedin-insight': './frontend/js/infrastructure/linkedin-insight.ts',
 }
@@ -103,6 +104,10 @@ module.exports = {
     // https://webpack.js.org/plugins/split-chunks-plugin/#splitchunkschunks
     splitChunks: {
       chunks: 'all', // allow non-async chunks to be analysed for shared modules
+      // Merge small shared chunks: many tiny chunks cost an HTTP round trip
+      // each on the critical path, which dominates over deduplication wins.
+      minSize: 50000,
+      maxInitialRequests: 8,
     },
     // https://webpack.js.org/configuration/optimization/#optimizationruntimechunk
     runtimeChunk: {
