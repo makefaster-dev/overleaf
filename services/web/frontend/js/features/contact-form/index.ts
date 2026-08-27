@@ -1,8 +1,13 @@
-import { setupSearch } from './search'
-
-document
-  .querySelectorAll('[data-ol-contact-form-with-search]')
-  .forEach(setupSearch)
+const searchForms = document.querySelectorAll(
+  '[data-ol-contact-form-with-search]'
+)
+if (searchForms.length > 0) {
+  // Load the search widget (and its heavy dependencies) only on pages that
+  // actually render it, keeping it off the first-load bundle.
+  import('./search').then(({ setupSearch }) => {
+    searchForms.forEach(setupSearch)
+  })
+}
 
 document
   .querySelectorAll('[data-ol-open-contact-form-modal="contact-us"]')
