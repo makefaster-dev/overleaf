@@ -67,7 +67,9 @@ const isPropensityNetworkError = (err: ErrorEvent) => {
 
 function sentryReporter() {
   return (
-    import(/* webpackMode: "eager" */ '@sentry/browser')
+    // Deliberately not eager: the SDK is only fetched when a DSN is
+    // configured, keeping it off the critical path of every page load.
+    import('@sentry/browser')
       .then(Sentry => {
         let eventCount = 0
 
