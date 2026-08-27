@@ -21,6 +21,7 @@ const entryPoints = {
   'ide-detached': './frontend/js/ide-detached.ts',
   marketing: './frontend/js/marketing.ts',
   'main-style': './frontend/stylesheets/main-style.scss',
+  'marketing-style': './frontend/stylesheets/marketing-style.scss',
   tracking: './frontend/js/infrastructure/tracking.ts',
   'linkedin-insight': './frontend/js/infrastructure/linkedin-insight.ts',
 }

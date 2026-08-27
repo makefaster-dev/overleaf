@@ -30,8 +30,13 @@ html(
 				crossorigin='anonymous'
 			)
 
-		//- Stylesheet
-		link(rel='stylesheet' href=buildCssPath() id='main-stylesheet')
+		//- Stylesheet: public/marketing pages get a slim sheet without the
+		//- editor and app-only styles.
+		link(
+			rel='stylesheet'
+			href=entrypoint === 'marketing' ? buildStylesheetPath('marketing-style.css') : buildCssPath()
+			id='main-stylesheet'
+		)
 		block css
 			each file in entrypointStyles(entrypoint)
 				link(rel='stylesheet' href=file)

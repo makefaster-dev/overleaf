@@ -1,0 +1,70 @@
+// Slim stylesheet for public/marketing pages (layouts with the 'marketing'
+// entrypoint): the shared layout, navbar, footer, forms, modals and public
+// page styles, without the editor / project dashboard / admin page styles
+// that only authenticated app surfaces use. Keep in sync with
+// main-style.scss when adding new shared sections.
+
+// Web fonts
+@import '../fonts/noto-sans/noto-sans.css';
+@import '../fonts/inter/inter.css';
+@import '../fonts/dm-mono/dm-mono.css';
+@import '../fonts/merriweather/merriweather.css';
+@import '../fonts/source-code-pro/source-code-pro.css';
+@import '../fonts/STIXTwoMath/stix-two-math.css';
+@import '../fonts/noto-serif/noto-serif.css';
+@import '../fonts/open-dyslexic-mono/open-dyslexic-mono.css';
+@import '../fonts/material-symbols/material-symbols.css';
+
+// Vendor CSS
+@import 'vendor/select/select';
+
+// Bootstrap-related (see main-style.scss for @import vs @use notes)
+@import 'base/bootstrap';
+
+// Extra colours for the website redesign
+@import 'base/colors';
+
+// Components custom style
+@import 'components/all';
+
+// Typography-related
+@import 'base/typography';
+
+// Custom helpers
+@import 'helpers/all';
+
+// Modals
+@import 'modals/all';
+
+// Public pages custom style
+@import 'pages/cms';
+@import 'pages/content';
+@import 'pages/error-pages';
+@import 'pages/website-redesign';
+@import 'pages/templates-v2';
+@import 'pages/homepage';
+@import 'pages/auth';
+@import 'pages/login-register';
+@import 'pages/register';
+@import 'pages/plans';
+@import 'pages/plans-2026';
+@import 'pages/onboarding-confirm-email-ciam';
+@import 'pages/secondary-confirm-email';
+@import 'pages/onboarding';
+@import 'pages/add-secondary-email-prompt';
+@import 'pages/bonus';
+@import 'pages/portals';
+@import 'pages/wiki';
+@import 'pages/templates';
+@import 'pages/token-access';
+
+// Link styles
+@import 'base/links';
+@import 'base/base';
+
+// Page layout that isn't related to a particular component or page
+@import 'base/layout';
+
+// DS design system + unified access styles (used by auth flows)
+@import 'ds/all';
+@import 'ciam/all';
