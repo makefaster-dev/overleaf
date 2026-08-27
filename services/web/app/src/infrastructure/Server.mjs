@@ -120,12 +120,21 @@ if (Settings.exposeHostname) {
   })
 }
 
+// Webpack emits content-hashed filenames, so those files can always be
+// cached forever: a new deploy changes the URL, never the content behind it.
+const CONTENT_HASHED_FILE = /-[0-9a-f]{16,}(?:\.[a-z0-9]+)+$/i
+
 webRouter.use(
   serveStaticWrapper(
     fileURLToPath(new URL('../../../public', import.meta.url)),
     {
       maxAge: STATIC_CACHE_AGE,
-      setHeaders: removeCSPHeaders,
+      setHeaders: (res, path, stat) => {
+        removeCSPHeaders(res)
+        if (CONTENT_HASHED_FILE.test(path)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        }
+      },
     }
   )
 )
