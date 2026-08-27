@@ -19,6 +19,17 @@ html(
 	head
 		include ./_metadata.pug
 
+		//- Fonts every page paints: fetch them alongside the stylesheet
+		//- instead of waiting for CSS to be downloaded and parsed.
+		each fontPath in criticalFontPaths()
+			link(
+				rel='preload'
+				href=fontPath
+				as='font'
+				type='font/woff2'
+				crossorigin='anonymous'
+			)
+
 		//- Stylesheet
 		link(rel='stylesheet' href=buildCssPath() id='main-stylesheet')
 		block css

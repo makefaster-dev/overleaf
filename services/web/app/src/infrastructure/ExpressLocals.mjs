@@ -183,6 +183,19 @@ export default async function (webRouter, privateApiRouter, publicApiRouter) {
       return res.locals.buildStylesheetPath('main-style.css')
     }
 
+    res.locals.criticalFontPaths = function () {
+      // The fonts every page paints: preloading them from the document head
+      // starts the fetch in parallel with the stylesheet instead of after it.
+      return [
+        'fonts/NotoSans-Regular-Latin.woff2',
+        'fonts/NotoSans-SemiBold-Latin.woff2',
+        'fonts/MaterialSymbolsRoundedUsedSlice.woff2',
+      ]
+        .map(font => webpackManifest[font])
+        .filter(Boolean)
+        .map(assetPath => staticFilesBase + assetPath)
+    }
+
     res.locals.buildImgPath = function (imgFile) {
       const path = Path.join('/img/', imgFile)
       return staticFilesBase + path
